@@ -1,26 +1,38 @@
 import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
 
-const Menu = () => {
+const Menu = ({ anecdotes }) => {
   const padding = {
     paddingRight: 5
   }
+
   return (
-    <div>
-      <a href='#' style={padding}>anecdotes</a>
-      <a href='#' style={padding}>create new</a>
-      <a href='#' style={padding}>about</a>
-    </div>
+    <Router>
+      <div>
+        <Link style={padding} to="/" >anecdotes</Link>
+        <Link style={padding} to="/create-new" >create new</Link>
+        <Link style={padding} to="/about" >about</Link>
+      </div>
+      <Routes>
+        <Route path="/" element={<AnecdoteList anecdotes={anecdotes} />} />
+        <Route path="/create-new" element={<CreateNew/>} />
+        <Route path="/about" element={<About/>} />
+      </Routes>
+    </Router>
   )
 }
 
-const AnecdoteList = ({ anecdotes }) => (
-  <div>
-    <h2>Anecdotes</h2>
-    <ul>
-      {anecdotes.map(anecdote => <li key={anecdote.id} >{anecdote.content}</li>)}
-    </ul>
-  </div>
-)
+const AnecdoteList = ({ anecdotes }) => {
+console.log(anecdotes)
+  return (
+    <div>
+      <h2>Anecdotes</h2>
+      <ul>
+        {anecdotes.map(anecdote => <li key={anecdote.id} >{anecdote.content}</li>)}
+      </ul>
+    </div>
+  )
+}
 
 const About = () => (
   <div>
@@ -125,10 +137,7 @@ const App = () => {
   return (
     <div>
       <h1>Software anecdotes</h1>
-      <Menu />
-      <AnecdoteList anecdotes={anecdotes} />
-      <About />
-      <CreateNew addNew={addNew} />
+      <Menu anecdotes={anecdotes} />
       <Footer />
     </div>
   )
