@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 
 const Menu = ({ anecdotes }) => {
   const padding = {
@@ -15,6 +16,7 @@ const Menu = ({ anecdotes }) => {
       </div>
       <Routes>
         <Route path="/" element={<AnecdoteList anecdotes={anecdotes} />} />
+        <Route path="/anecdotes/:id" element={<Anecdote anecdotes={anecdotes} />} />
         <Route path="/create-new" element={<CreateNew/>} />
         <Route path="/about" element={<About/>} />
       </Routes>
@@ -28,8 +30,24 @@ console.log(anecdotes)
     <div>
       <h2>Anecdotes</h2>
       <ul>
-        {anecdotes.map(anecdote => <li key={anecdote.id} >{anecdote.content}</li>)}
+        {anecdotes.map(anecdote => <li key={anecdote.id} >
+          <Link to={`/anecdotes/${anecdote.id}`}>
+            {anecdote.content}
+          </Link>
+        </li>)}
       </ul>
+    </div>
+  )
+}
+
+const Anecdote = ({ anecdotes }) => {
+  const id = useParams().id
+  const anecdote = anecdotes.find(a => a.id === Number(id))
+  return (
+    <div>
+      <h2>{anecdote.content}</h2>
+      <div>has {anecdote.votes}</div>
+      <div>for more information see <a>{anecdote.info}</a> </div>
     </div>
   )
 }
