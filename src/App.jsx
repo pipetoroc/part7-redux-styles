@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { useParams } from 'react-router-dom'
 
-const Menu = ({ anecdotes }) => {
+const Menu = ({ anecdotes, addNew, setNotification }) => {
   const padding = {
     paddingRight: 5
   }
@@ -17,15 +17,15 @@ const Menu = ({ anecdotes }) => {
       <Routes>
         <Route path="/" element={<AnecdoteList anecdotes={anecdotes} />} />
         <Route path="/anecdotes/:id" element={<Anecdote anecdotes={anecdotes} />} />
-        <Route path="/create-new" element={<CreateNew/>} />
-        <Route path="/about" element={<About/>} />
+        <Route path="/create-new" element={<CreateNew addNew={addNew} setNotification={setNotification} />} />
+        <Route path="/about" element={<About />} />
       </Routes>
     </Router>
   )
 }
 
 const AnecdoteList = ({ anecdotes }) => {
-console.log(anecdotes)
+  console.log(anecdotes)
   return (
     <div>
       <h2>Anecdotes</h2>
@@ -75,6 +75,7 @@ const Footer = () => (
 )
 
 const CreateNew = (props) => {
+  const navigate = useNavigate()
   const [content, setContent] = useState('')
   const [author, setAuthor] = useState('')
   const [info, setInfo] = useState('')
@@ -88,6 +89,12 @@ const CreateNew = (props) => {
       info,
       votes: 0
     })
+    props.setNotification(`A new anecdote "${content}" was created`)
+
+    setTimeout(() => {
+      props.setNotification("")
+    }, 5000)
+    navigate('/')
   }
 
   return (
@@ -104,13 +111,18 @@ const CreateNew = (props) => {
         </div>
         <div>
           url for more info
-          <input name='info' value={info} onChange={(e)=> setInfo(e.target.value)} />
+          <input name='info' value={info} onChange={(e) => setInfo(e.target.value)} />
         </div>
         <button>create</button>
       </form>
     </div>
   )
+}
 
+const Notification = ({ message }) => {
+  if (!message) return null
+
+  return <div>{message}</div>
 }
 
 const App = () => {
@@ -155,7 +167,8 @@ const App = () => {
   return (
     <div>
       <h1>Software anecdotes</h1>
-      <Menu anecdotes={anecdotes} />
+      <Notification message={notification} />
+      <Menu anecdotes={anecdotes} addNew={addNew} setNotification={setNotification} />
       <Footer />
     </div>
   )
