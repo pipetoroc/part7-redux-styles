@@ -77,9 +77,9 @@ const Footer = () => (
 
 const CreateNew = ({ addNew, setNotification}) => {
   const navigate = useNavigate()
-  const content = useField('text')
-  const author = useField('text')
-  const info = useField('text')
+  const { reset: resetContent, ...content } = useField('text')
+  const { reset: resetAuthor, ...author } = useField('text')
+  const { reset: resetInfo, ...info } = useField('text')
 
   console.log(content, 'content')
 
@@ -103,9 +103,9 @@ const CreateNew = ({ addNew, setNotification}) => {
   const handleClick = (e) => {
     e.preventDefault()
 
-    content.reset()
-    author.reset()
-    info.reset()
+    resetContent()
+    resetAuthor()
+    resetInfo()
   }
 
   return (
@@ -114,22 +114,22 @@ const CreateNew = ({ addNew, setNotification}) => {
       <form onSubmit={handleSubmit}>
         <div>
           content
-          <input 
+          <input
             name='content'
             {...content}
           />
         </div>
         <div>
           author
-          <input 
-            name='author' 
-            {...author}  
+          <input
+            name='author'
+            {...author}
           />
         </div>
         <div>
           url for more info
-          <input 
-            name='info' 
+          <input
+            name='info'
             {...info}
           />
         </div>
