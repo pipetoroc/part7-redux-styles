@@ -81,6 +81,8 @@ const CreateNew = ({ addNew, setNotification}) => {
   const author = useField('text')
   const info = useField('text')
 
+  console.log(content, 'content')
+
   const handleSubmit = (e) => {
     e.preventDefault()
 
@@ -96,6 +98,14 @@ const CreateNew = ({ addNew, setNotification}) => {
       setNotification("")
     }, 5000)
     navigate('/')
+  }
+
+  const handleClick = (e) => {
+    e.preventDefault()
+
+    content.reset()
+    author.reset()
+    info.reset()
   }
 
   return (
@@ -124,6 +134,7 @@ const CreateNew = ({ addNew, setNotification}) => {
           />
         </div>
         <button>create</button>
+        <button onClick={handleClick}>reset</button>
       </form>
     </div>
   )
