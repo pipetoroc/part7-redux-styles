@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { useParams } from 'react-router-dom'
+import { useField } from './hooks'
 
 const Menu = ({ anecdotes, addNew, setNotification }) => {
   const padding = {
@@ -74,25 +75,25 @@ const Footer = () => (
   </div>
 )
 
-const CreateNew = (props) => {
+const CreateNew = ({ addNew, setNotification}) => {
   const navigate = useNavigate()
-  const [content, setContent] = useState('')
-  const [author, setAuthor] = useState('')
-  const [info, setInfo] = useState('')
-
+  const content = useField('text')
+  const author = useField('text')
+  const info = useField('text')
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    props.addNew({
-      content,
-      author,
-      info,
+
+    addNew({
+      content: content.value,
+      author: author.value,
+      info: info.value,
       votes: 0
     })
-    props.setNotification(`A new anecdote "${content}" was created`)
+    setNotification(`A new anecdote "${content.value}" was created`)
 
     setTimeout(() => {
-      props.setNotification("")
+      setNotification("")
     }, 5000)
     navigate('/')
   }
@@ -103,15 +104,24 @@ const CreateNew = (props) => {
       <form onSubmit={handleSubmit}>
         <div>
           content
-          <input name='content' value={content} onChange={(e) => setContent(e.target.value)} />
+          <input 
+            name='content'
+            {...content}
+          />
         </div>
         <div>
           author
-          <input name='author' value={author} onChange={(e) => setAuthor(e.target.value)} />
+          <input 
+            name='author' 
+            {...author}  
+          />
         </div>
         <div>
           url for more info
-          <input name='info' value={info} onChange={(e) => setInfo(e.target.value)} />
+          <input 
+            name='info' 
+            {...info}
+          />
         </div>
         <button>create</button>
       </form>
@@ -126,7 +136,7 @@ const Notification = ({ message }) => {
 }
 
 const App = () => {
-  const [anecdotes, setAnecdotes] = useState([
+  const initialAnecdotes = [
     {
       content: 'If it hurts, do it more often',
       author: 'Jez Humble',
@@ -141,9 +151,11 @@ const App = () => {
       votes: 0,
       id: 2
     }
-  ])
+  ]
 
+  const [anecdotes, setAnecdotes] = useState(initialAnecdotes)
   const [notification, setNotification] = useState('')
+
 
   const addNew = (anecdote) => {
     anecdote.id = Math.round(Math.random() * 10000)
